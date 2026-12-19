@@ -9,18 +9,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: jameskokoska/Cashew
-          ref: "5.2.9+366"
+          ref: belajar
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.13.6
-      - name: Bendahara
-        run: sed -i 's/android:label="[^"]*"/android:label="Dompetku"/g' android/app/src/main/AndroidManifest.xml
-        working-directory: budget
+          flutter-version: 3.22.3
       - name: Pakai tanda tangan tetap
         run: |
           mkdir -p ~/.android
@@ -31,5 +27,5 @@ jobs:
         working-directory: budget
       - uses: actions/upload-artifact@v4
         with:
-          name: cashew-apk
+          name: Bendahara-apk
           path: budget/build/app/outputs/flutter-apk/app-debug.apk
